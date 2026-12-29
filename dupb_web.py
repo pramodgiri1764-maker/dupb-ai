@@ -21,10 +21,16 @@ st.markdown("""
     [data-testid="stFileUploader"] button { background: #6A0DAD !important; color: white !important; border: none !important; border-radius: 10px !important; }
     .stTextInput input { color: black !important; background: white !important; border: 2px solid #6A0DAD !important; border-radius: 12px !important; }
     .stButton>button { background: linear-gradient(90deg, #6A0DAD, #FF8A00); color: white !important; border-radius: 30px; height: 55px; width: 100%; font-size: 18px; font-weight: 700; border: none; }
+    /* ANSWER BOX - PURE WHITE */
     .answer-box { background: #FFFFFF !important; border: 2px solid #6A0DAD !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
-    .answer-box p, .answer-box div, .answer-box span { color: #1A0A2E !important; font-size: 16px !important; line-height: 1.6 !important; }
+    .answer-box p, .answer-box div, .answer-box span { color: #000000 !important; font-size: 16px !important; line-height: 1.6 !important; }
     .question-box { background: #F8F5FF !important; border-radius: 12px !important; padding: 12px !important; margin: 10px 0px !important; }
     .question-box p { color: #6A0DAD !important; font-weight: 700 !important; }
+    /* ERROR BOX - BHI WHITE, KAALI PATTI KHATAM */
+    .error-box { background: #FFFFFF !important; border: 2px solid #FF0000 !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
+    .error-box p { color: #000000 !important; font-size: 15px !important; }
+    .warn-box { background: #FFF8E1 !important; border: 2px solid #FF8A00 !important; border-radius: 15px !important; padding: 15px !important; margin: 10px 0px !important; }
+    .warn-box p { color: #000000 !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -56,9 +62,9 @@ if uploaded:
 
 if st.button("✨ Ask DUPB AI"):
     if not question:
-        st.warning("Please enter your question first!")
+        st.markdown("<div class='warn-box'><p>⚠️ Please enter your question first!</p></div>", unsafe_allow_html=True)
     elif API_KEY == "":
-        st.error("API Key not found in Secrets!")
+        st.markdown("<div class='error-box'><p>❌ API Key not found in Secrets! Please add GROQ_API_KEY in Streamlit Secrets.</p></div>", unsafe_allow_html=True)
     else:
         with st.spinner("DUPB AI is thinking..."):
             img_base64 = ""
@@ -70,9 +76,10 @@ if st.button("✨ Ask DUPB AI"):
             content = [{"type": "text", "text": f"You are DUPB AI, a professional assistant. Answer clearly in professional English. Question: {question}"}]
             if img_base64:
                 content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{img_base64}"}})
-            models_to_try = ["meta-llama/llama-4-maverick-17b-128e-instruct", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
-            if not img_base64:
-                models_to_try = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "meta-llama/llama-4-maverick-17b-128e-instruct"]
+            if img_base64:
+                models_to_try = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"]
+            else:
+                models_to_try = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
             ans = None
             last_error = ""
             for model in models_to_try:
@@ -92,7 +99,7 @@ if st.button("✨ Ask DUPB AI"):
                 st.session_state.chat.append((question, ans))
                 st.rerun()
             else:
-                st.error(f"Groq Error: {last_error}")
+                st.markdown(f"<div class='error-box'><p>❌ Groq Error: {last_error}</p></div>", unsafe_allow_html=True)
 
 for q, a in st.session_state.chat:
     st.markdown(f"<div class='question-box'><p>YOU: {q}</p></div>", unsafe_allow_html=True)
