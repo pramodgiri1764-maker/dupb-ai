@@ -19,14 +19,12 @@ st.markdown("""
     [data-testid="stFileUploader"] { background: #F8F5FF !important; border: 2px dashed #6A0DAD !important; border-radius: 18px !important; padding: 15px !important; }
     [data-testid="stFileUploader"] section { background: white !important; border: none !important; }
     [data-testid="stFileUploader"] button { background: #6A0DAD !important; color: white !important; border: none !important; border-radius: 10px !important; }
-    .stButton>button { background: linear-gradient(90deg, #6A0DAD, #FF8A00); color: white !important; border-radius: 30px; height: 55px; width: 100%; font-size: 18px; font-weight: 700; border: none; }
     .answer-box { background: #FFFFFF !important; border: 2px solid #6A0DAD !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
-    .answer-box p, .answer-box div, .answer-box span { color: #000000 !important; font-size: 16px !important; line-height: 1.6 !important; }
+    .answer-box * { color: #000000 !important; opacity: 1 !important; font-size: 16px !important; line-height: 1.7 !important; }
     .question-box { background: #F8F5FF !important; border-radius: 12px !important; padding: 12px !important; margin: 10px 0px !important; }
     .question-box p { color: #6A0DAD !important; font-weight: 700 !important; }
     .error-box { background: #FFFFFF !important; border: 2px solid #FF0000 !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
-    .error-box p { color: #000000 !important; font-size: 15px !important; }
-    /* NEECHE WALA CHAT BOX - HAMESHA NEECHE RAHEGA */
+    .error-box * { color: #000000 !important; }
     [data-testid="stChatInput"] { position: fixed !important; bottom: 10px !important; left: 50% !important; transform: translateX(-50%) !important; width: 90% !important; max-width: 700px !important; background: white !important; border-radius: 25px !important; border: 2px solid #6A0DAD !important; z-index: 1000 !important; }
     [data-testid="stChatInput"] textarea { color: black !important; }
 </style>
@@ -52,24 +50,20 @@ if "chat" not in st.session_state:
 
 st.markdown("---")
 uploaded = st.file_uploader("Upload Your Photo (Optional)", type=["jpg", "jpeg", "png", "webp"])
-
 if uploaded:
     img = Image.open(uploaded).convert("RGB")
     st.image(img, caption="Your Photo", width="stretch")
 
-# --- PURANI CHAT UPAR ---
 for q, a in st.session_state.chat:
     st.markdown(f"<div class='question-box'><p>YOU: {q}</p></div>", unsafe_allow_html=True)
-    st.markdown(f"<div class='answer-box'><p>{a}</p></div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='answer-box'>{a}</div>", unsafe_allow_html=True)
 
 st.markdown("<br><br><br>", unsafe_allow_html=True)
-
-# --- NAYA QUESTION HAMESHA NEECHE - AUTO CLEAR ---
 question = st.chat_input("Ask Your Question...")
 
 if question:
     if API_KEY == "":
-        st.markdown("<div class='error-box'><p>❌ API Key not found in Secrets!</p></div>", unsafe_allow_html=True)
+        st.markdown("<div class='error-box'><p>❌ API Key not found!</p></div>", unsafe_allow_html=True)
     else:
         with st.spinner("DUPB AI is thinking..."):
             img_base64 = ""
