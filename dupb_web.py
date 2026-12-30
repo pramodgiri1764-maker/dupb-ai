@@ -8,23 +8,26 @@ st.set_page_config(page_title="DUPB AI", page_icon="✨", layout="centered")
 
 st.markdown("""
 <style>
-    /* SAB ICONS / BUTTONS HATAO - GitHub, Streamlit, Menu sab */
+    /* SAB STREAMLIT / GITHUB ICONS HATAO */
     header { visibility: hidden !important; display: none !important; }
     [data-testid="stToolbar"] { display: none !important; visibility: hidden !important; }
     [data-testid="stDecoration"] { display: none !important; }
     [data-testid="stStatusWidget"] { display: none !important; }
     [data-testid="collapsedControl"] { display: none !important; }
-    [data-testid="stAppDeployButton"] { display: none !important; }
+    [data-testid="stAppDeployButton"] { display: none !important; visibility: hidden !important; }
     [data-testid="stMainMenu"] { display: none !important; visibility: hidden !important; }
     [data-testid="stHeader"] { display: none !important; }
+    [data-testid="stBottom"] { padding-bottom: 0px !important; }
     footer { display: none !important; visibility: hidden !important; }
     #MainMenu { visibility: hidden !important; display: none !important; }
-    .stAppDeployButton { display: none !important; }
+    .stAppDeployButton { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+    div[data-testid="stAppDeployButton"] { display: none !important; }
     button[kind="header"] { display: none !important; }
-    a[href*="github"] { display: none !important; }
+    /* Neeche wala red crown / deploy button - pakka hide */
+    iframe[title="streamlit"] { display: none !important; }
 
     .stApp { background-color: #FFFFFF !important; }
-    .block-container { padding-top: 1rem !important; padding-left: 1rem !important; padding-right: 1rem !important; max-width: 700px !important; padding-bottom: 6rem !important; }
+    .block-container { padding-top: 1rem !important; padding-left: 1rem !important; padding-right: 1rem !important; max-width: 700px !important; padding-bottom: 8rem !important; }
     h1 { color: #1A0A2E !important; text-align: center !important; font-size: 36px !important; font-weight: 800 !important; }
     p, label, span { color: #1A0A2E !important; font-weight: 500 !important; }
     .logo-center { display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; text-align: center !important; }
@@ -41,18 +44,18 @@ st.markdown("""
     .question-box p { color: #6A0DAD !important; font-weight: 700 !important; }
     .error-box { background: #FFFFFF !important; border: 2px solid #FF0000 !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
     .error-box * { color: #000000 !important; }
-    [data-testid="stChatInput"] { position: fixed !important; bottom: 10px !important; left: 50% !important; transform: translateX(-50%) !important; width: 90% !important; max-width: 700px !important; background: white !important; border-radius: 25px !important; border: 2px solid #6A0DAD !important; z-index: 1000 !important; }
+    [data-testid="stChatInput"] { position: fixed !important; bottom: 20px !important; left: 50% !important; transform: translateX(-50%) !important; width: 90% !important; max-width: 700px !important; background: white !important; border-radius: 25px !important; border: 2px solid #6A0DAD !important; z-index: 1000 !important; }
     [data-testid="stChatInput"] textarea { color: black !important; }
     [data-testid="stChatInput"] button { background: #6A0DAD !important; color: white !important; }
 
     /* PHONE KE LIYE */
     @media only screen and (max-width: 600px) {
-        .block-container { padding-left: 12px !important; padding-right: 12px !important; }
+        .block-container { padding-left: 12px !important; padding-right: 12px !important; padding-bottom: 8rem !important; }
         h1 { font-size: 28px !important; }
         .logo-center img { width: 140px !important; }
         .answer-box { padding: 14px !important; }
         .answer-box * { font-size: 15px !important; }
-        [data-testid="stChatInput"] { width: 94% !important; left: 50% !important; transform: translateX(-50%) !important; bottom: 8px !important; }
+        [data-testid="stChatInput"] { width: 94% !important; left: 50% !important; transform: translateX(-50%) !important; bottom: 20px !important; }
     }
 </style>
 """, unsafe_allow_html=True)
