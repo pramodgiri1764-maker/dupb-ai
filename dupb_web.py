@@ -21,7 +21,7 @@ st.markdown("""
     [data-testid="stFileUploader"] button { background: #6A0DAD !important; color: white !important; border: none !important; border-radius: 10px !important; }
     .answer-box { background: #FFFFFF !important; border: 2px solid #6A0DAD !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
     .answer-box * { color: #000000 !important; opacity: 1 !important; font-size: 16px !important; line-height: 1.7 !important; font-weight: 500 !important; }
-    .answer-box p, .answer-box div, .answer-box span, .answer-box li { color: #000000 !important; }
+    .answer-box p, .answer-box div, .answer-box span, .answer-box li { color: #000000 !important; opacity: 1 !important; }
     .question-box { background: #F8F5FF !important; border-radius: 12px !important; padding: 12px !important; margin: 10px 0px !important; }
     .question-box p { color: #6A0DAD !important; font-weight: 700 !important; }
     .error-box { background: #FFFFFF !important; border: 2px solid #FF0000 !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
@@ -57,7 +57,7 @@ if uploaded:
 
 for q, a in st.session_state.chat:
     st.markdown(f"<div class='question-box'><p>YOU: {q}</p></div>", unsafe_allow_html=True)
-    st.markdown(f"<div class='answer-box'>{a}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='answer-box'><p style='color:#000000 !important; opacity:1 !important; font-size:16px !important; font-weight:500 !important;'>{a}</p></div>", unsafe_allow_html=True)
 
 st.markdown("<br><br><br>", unsafe_allow_html=True)
 question = st.chat_input("Ask Your Question...")
@@ -87,7 +87,7 @@ if question:
                     payload = {
                         "model": model,
                         "messages": [
-                            {"role": "system", "content": "You are DUPB AI. You were made by Deepshikha on 28 December. If anyone asks 'who developed you' or 'who made you' or 'who created you', always reply: Made by Deepshikha on 28 December. Never say OpenAI made you. Answer clearly in professional English."},
+                            {"role": "system", "content": "You are DUPB AI. You were made by Deep Shikha on 28 December. Rule: ONLY when user asks who made you, who developed you, who created you, kisne banaya, then say Made by Deep Shikha on 28 December. For all other questions, answer normally in detail in 3-4 lines in professional English. Never give only one line answer. Never say OpenAI made you."},
                             {"role": "user", "content": content}
                         ],
                         "max_tokens": 1000
