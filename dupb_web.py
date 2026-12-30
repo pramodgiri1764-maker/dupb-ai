@@ -20,7 +20,8 @@ st.markdown("""
     [data-testid="stFileUploader"] section { background: white !important; border: none !important; }
     [data-testid="stFileUploader"] button { background: #6A0DAD !important; color: white !important; border: none !important; border-radius: 10px !important; }
     .answer-box { background: #FFFFFF !important; border: 2px solid #6A0DAD !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
-    .answer-box * { color: #000000 !important; opacity: 1 !important; font-size: 16px !important; line-height: 1.7 !important; }
+    .answer-box * { color: #000000 !important; opacity: 1 !important; font-size: 16px !important; line-height: 1.7 !important; font-weight: 500 !important; }
+    .answer-box p, .answer-box div, .answer-box span, .answer-box li { color: #000000 !important; }
     .question-box { background: #F8F5FF !important; border-radius: 12px !important; padding: 12px !important; margin: 10px 0px !important; }
     .question-box p { color: #6A0DAD !important; font-weight: 700 !important; }
     .error-box { background: #FFFFFF !important; border: 2px solid #FF0000 !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
@@ -72,7 +73,7 @@ if question:
                 img.save(buf, format="JPEG")
                 img_base64 = base64.b64encode(buf.getvalue()).decode()
             headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
-            content = [{"type": "text", "text": f"You are DUPB AI, a professional assistant. Answer clearly in professional English. Question: {question}"}]
+            content = [{"type": "text", "text": f"Question: {question}"}]
             if img_base64:
                 content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{img_base64}"}})
             if img_base64:
@@ -83,7 +84,14 @@ if question:
             last_error = ""
             for model in models_to_try:
                 try:
-                    payload = {"model": model, "messages": [{"role": "user", "content": content}], "max_tokens": 1000}
+                    payload = {
+                        "model": model,
+                        "messages": [
+                            {"role": "system", "content": "You are DUPB AI. You were made by Deepshikha on 28 December. If anyone asks 'who developed you' or 'who made you' or 'who created you', always reply: Made by Deepshikha on 28 December. Never say OpenAI made you. Answer clearly in professional English."},
+                            {"role": "user", "content": content}
+                        ],
+                        "max_tokens": 1000
+                    }
                     res = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=payload, timeout=30)
                     data = res.json()
                     if "choices" in data:
