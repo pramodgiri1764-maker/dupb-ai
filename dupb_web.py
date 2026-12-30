@@ -8,17 +8,32 @@ st.set_page_config(page_title="DUPB AI", page_icon="✨", layout="centered")
 
 st.markdown("""
 <style>
+    /* SAB ICONS / BUTTONS HATAO - GitHub, Streamlit, Menu sab */
     header { visibility: hidden !important; display: none !important; }
-    [data-testid="stToolbar"] { display: none !important; }
+    [data-testid="stToolbar"] { display: none !important; visibility: hidden !important; }
     [data-testid="stDecoration"] { display: none !important; }
     [data-testid="stStatusWidget"] { display: none !important; }
     [data-testid="collapsedControl"] { display: none !important; }
+    [data-testid="stAppDeployButton"] { display: none !important; }
+    [data-testid="stMainMenu"] { display: none !important; visibility: hidden !important; }
+    [data-testid="stHeader"] { display: none !important; }
+    footer { display: none !important; visibility: hidden !important; }
+    #MainMenu { visibility: hidden !important; display: none !important; }
+    .stAppDeployButton { display: none !important; }
+    button[kind="header"] { display: none !important; }
+    a[href*="github"] { display: none !important; }
+
     .stApp { background-color: #FFFFFF !important; }
-    h1 { color: #1A0A2E !important; text-align: center; font-size: 36px !important; font-weight: 800 !important; }
+    .block-container { padding-top: 1rem !important; padding-left: 1rem !important; padding-right: 1rem !important; max-width: 700px !important; padding-bottom: 6rem !important; }
+    h1 { color: #1A0A2E !important; text-align: center !important; font-size: 36px !important; font-weight: 800 !important; }
     p, label, span { color: #1A0A2E !important; font-weight: 500 !important; }
+    .logo-center { display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; text-align: center !important; }
+    .logo-center img { width: 170px !important; height: auto !important; display: block !important; margin: 0 auto !important; }
     [data-testid="stFileUploader"] { background: #F8F5FF !important; border: 2px dashed #6A0DAD !important; border-radius: 18px !important; padding: 15px !important; }
     [data-testid="stFileUploader"] section { background: white !important; border: none !important; }
-    [data-testid="stFileUploader"] button { background: #6A0DAD !important; color: white !important; border: none !important; border-radius: 10px !important; }
+    [data-testid="stFileUploader"] button { background: #6A0DAD !important; color: white !important; border: none !important; border-radius: 10px !important; width: 100% !important; }
+    [data-testid="stFileUploader"] button * { color: white !important; }
+    [data-testid="stFileUploader"] small { color: #1A0A2E !important; }
     .answer-box { background: #FFFFFF !important; border: 2px solid #6A0DAD !important; border-radius: 15px !important; padding: 18px !important; margin: 10px 0px !important; }
     .answer-box * { color: #000000 !important; opacity: 1 !important; font-size: 16px !important; line-height: 1.7 !important; font-weight: 500 !important; }
     .answer-box p, .answer-box div, .answer-box span, .answer-box li { color: #000000 !important; opacity: 1 !important; }
@@ -28,15 +43,27 @@ st.markdown("""
     .error-box * { color: #000000 !important; }
     [data-testid="stChatInput"] { position: fixed !important; bottom: 10px !important; left: 50% !important; transform: translateX(-50%) !important; width: 90% !important; max-width: 700px !important; background: white !important; border-radius: 25px !important; border: 2px solid #6A0DAD !important; z-index: 1000 !important; }
     [data-testid="stChatInput"] textarea { color: black !important; }
+    [data-testid="stChatInput"] button { background: #6A0DAD !important; color: white !important; }
+
+    /* PHONE KE LIYE */
+    @media only screen and (max-width: 600px) {
+        .block-container { padding-left: 12px !important; padding-right: 12px !important; }
+        h1 { font-size: 28px !important; }
+        .logo-center img { width: 140px !important; }
+        .answer-box { padding: 14px !important; }
+        .answer-box * { font-size: 15px !important; }
+        [data-testid="stChatInput"] { width: 94% !important; left: 50% !important; transform: translateX(-50%) !important; bottom: 8px !important; }
+    }
 </style>
 """, unsafe_allow_html=True)
 
-c1, c2, c3 = st.columns([1, 1, 1])
-with c2:
-    try:
-        st.image("image.png", width=180)
-    except:
-        st.markdown("<h1>✨ DUPB AI ✨</h1>", unsafe_allow_html=True)
+# LOGO - Bilkul Center me
+try:
+    with open("image.png", "rb") as f:
+        logo_base64 = base64.b64encode(f.read()).decode()
+    st.markdown(f"<div class='logo-center'><img src='data:image/png;base64,{logo_base64}'></div>", unsafe_allow_html=True)
+except:
+    st.markdown("<h1>✨ DUPB AI ✨</h1>", unsafe_allow_html=True)
 
 st.markdown("<h1>DUPB AI</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align:center; font-size:16px;'>Your Photo, But <b>More Beautiful.</b> ✨<br>Upload an image or ask any question.</p>", unsafe_allow_html=True)
