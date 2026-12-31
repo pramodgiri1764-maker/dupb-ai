@@ -97,19 +97,18 @@ if question:
                 img.save(buf, format="JPEG")
                 img_base64 = base64.b64encode(buf.getvalue()).decode()
             headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
-            # Agar image hai toh usko acche se padhne ko bolo
             if img_base64:
-                user_text = f"Look at this image carefully. Read ALL text visible in this image. Do not say 'does not mention'. If it is a syllabus, list every topic one by one and explain each topic in simple easy English with example. Question: {question}"
+                user_text = f"Look at this image carefully. Read ALL text visible in this image. Do not say 'does not mention'. If it is a syllabus or questions, list every topic / question one by one and explain each in simple easy English with example. Question: {question}"
             else:
                 user_text = f"Question: {question}"
             content = [{"type": "text", "text": user_text}]
             if img_base64:
                 content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{img_base64}"}})
             if img_base64:
-                # VISION MODELS - jo photo padh sakte hai
-                models_to_try = ["meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-vl-32b", "meta-llama/llama-4-maverick-17b-128e-instruct"]
+                # SIRF YEHI MODEL AB GROQ PE PHOTO PADH SAKTA HAI
+                models_to_try = ["qwen/qwen3.8-27b"]
             else:
-                models_to_try = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3-32b"]
+                models_to_try = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]
             ans = None
             last_error = ""
             for model in models_to_try:
@@ -117,7 +116,7 @@ if question:
                     payload = {
                         "model": model,
                         "messages": [
-                            {"role": "system", "content": "You are DUPB AI. You were made by Deep Shikha on 28 December. Rule: ONLY when user asks who made you, who developed you, who created you, kisne banaya, then say Made by Deep Shikha on 28 December. For all other questions, answer normally in detail. If user uploads an image, READ all text in image carefully. Never say does not mention or cannot see. If it is syllabus, explain each and every topic one by one in simple English with example. Never give only one line answer. Never say OpenAI made you."},
+                            {"role": "system", "content": "You are DUPB AI. You were made by Deep Shikha on 28 December. Rule: ONLY when user asks who made you, who developed you, who created you, kisne banaya, then say Made by Deep Shikha on 28 December. For all other questions, answer normally in detail. If user uploads an image, READ all text in image carefully. Never say does not mention or cannot see. If it is syllabus or questions, explain each and every topic / question one by one in simple English with example. Never give only one line answer. Never say OpenAI made you."},
                             {"role": "user", "content": content}
                         ],
                         "max_tokens": 2000
