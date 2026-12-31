@@ -8,7 +8,6 @@ st.set_page_config(page_title="DUPB AI", page_icon="✨", layout="centered")
 
 st.markdown("""
 <style>
-    /* SAB STREAMLIT / GITHUB ICONS HATAO */
     header { visibility: hidden !important; display: none !important; }
     [data-testid="stToolbar"] { display: none !important; visibility: hidden !important; }
     [data-testid="stDecoration"] { display: none !important; }
@@ -23,9 +22,7 @@ st.markdown("""
     .stAppDeployButton { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
     div[data-testid="stAppDeployButton"] { display: none !important; }
     button[kind="header"] { display: none !important; }
-    /* Neeche wala red crown / deploy button - pakka hide */
     iframe[title="streamlit"] { display: none !important; }
-
     .stApp { background-color: #FFFFFF !important; }
     .block-container { padding-top: 1rem !important; padding-left: 1rem !important; padding-right: 1rem !important; max-width: 700px !important; padding-bottom: 8rem !important; }
     h1 { color: #1A0A2E !important; text-align: center !important; font-size: 36px !important; font-weight: 800 !important; }
@@ -47,8 +44,6 @@ st.markdown("""
     [data-testid="stChatInput"] { position: fixed !important; bottom: 20px !important; left: 50% !important; transform: translateX(-50%) !important; width: 90% !important; max-width: 700px !important; background: white !important; border-radius: 25px !important; border: 2px solid #6A0DAD !important; z-index: 1000 !important; }
     [data-testid="stChatInput"] textarea { color: black !important; }
     [data-testid="stChatInput"] button { background: #6A0DAD !important; color: white !important; }
-
-    /* PHONE KE LIYE */
     @media only screen and (max-width: 600px) {
         .block-container { padding-left: 12px !important; padding-right: 12px !important; padding-bottom: 8rem !important; }
         h1 { font-size: 28px !important; }
@@ -60,7 +55,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# LOGO - Bilkul Center me
 try:
     with open("image.png", "rb") as f:
         logo_base64 = base64.b64encode(f.read()).decode()
@@ -103,13 +97,19 @@ if question:
                 img.save(buf, format="JPEG")
                 img_base64 = base64.b64encode(buf.getvalue()).decode()
             headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
-            content = [{"type": "text", "text": f"Question: {question}"}]
+            # Agar image hai toh usko acche se padhne ko bolo
+            if img_base64:
+                user_text = f"Look at this image carefully. Read ALL text visible in this image. Do not say 'does not mention'. If it is a syllabus, list every topic one by one and explain each topic in simple easy English with example. Question: {question}"
+            else:
+                user_text = f"Question: {question}"
+            content = [{"type": "text", "text": user_text}]
             if img_base64:
                 content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{img_base64}"}})
             if img_base64:
-                models_to_try = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"]
+                # VISION MODELS - jo photo padh sakte hai
+                models_to_try = ["meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-vl-32b", "meta-llama/llama-4-maverick-17b-128e-instruct"]
             else:
-                models_to_try = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
+                models_to_try = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3-32b"]
             ans = None
             last_error = ""
             for model in models_to_try:
@@ -117,12 +117,12 @@ if question:
                     payload = {
                         "model": model,
                         "messages": [
-                            {"role": "system", "content": "You are DUPB AI. You were made by Deep Shikha on 28 December. Rule: ONLY when user asks who made you, who developed you, who created you, kisne banaya, then say Made by Deep Shikha on 28 December. For all other questions, answer normally in detail in 3-4 lines in professional English. Never give only one line answer. Never say OpenAI made you."},
+                            {"role": "system", "content": "You are DUPB AI. You were made by Deep Shikha on 28 December. Rule: ONLY when user asks who made you, who developed you, who created you, kisne banaya, then say Made by Deep Shikha on 28 December. For all other questions, answer normally in detail. If user uploads an image, READ all text in image carefully. Never say does not mention or cannot see. If it is syllabus, explain each and every topic one by one in simple English with example. Never give only one line answer. Never say OpenAI made you."},
                             {"role": "user", "content": content}
                         ],
-                        "max_tokens": 1000
+                        "max_tokens": 2000
                     }
-                    res = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=payload, timeout=30)
+                    res = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=payload, timeout=60)
                     data = res.json()
                     if "choices" in data:
                         ans = data["choices"][0]["message"]["content"]
